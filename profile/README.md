@@ -45,6 +45,7 @@ Java/OSGi core, and a TypeScript stack that brings EMF and OCL to the browser.
 | [emf.codec](https://github.com/eclipse-fennec/emf.codec) | Jackson 3 based EMF serializer / de-serializer. |
 | [emf.odata](https://github.com/eclipse-fennec/emf.odata) | OData protocol support for EMF models. |
 | [emf.jakarta.rest](https://github.com/eclipse-fennec/emf.jakarta.rest) | Dynamic Jakarta REST based on dynamic EMF models. |
+| [emf.streaming](https://github.com/eclipse-fennec/emf.streaming) | EMF based streaming API and framework. |
 | [emf.ogc.features](https://github.com/eclipse-fennec/emf.ogc.features) | OGC API – Features implementation based on EMF. |
 | [emf.services](https://github.com/eclipse-fennec/emf.services) | EMF-based, OSGi-inspired distributed service registry framework. |
 | [emf.m2x](https://github.com/eclipse-fennec/emf.m2x) | EMF validation, transformation and generation. |
@@ -98,7 +99,7 @@ flowchart BT
   subgraph java["☕ Java / OSGi Core"]
     fennec_bnd_libraries["fennec.bnd.libraries"]; emf_osgi["emf.osgi"]; emf_m2x["emf.m2x"]; emf_codec["emf.codec"]; common_models["common.models"]; fennec_models["fennec.models"]
     emf_persistence_jpa["emf.persistence-jpa"]; emf_util["emf.util"]; emf_search["emf.search"]; emf_odata["emf.odata"]
-    emf_ogc_features["emf.ogc.features"]; emf_osgi_mcp["emf.osgi-mcp"]; emf_services["emf.services"]; camel["camel"]; emf_editors["emf.editors"]; emf_codegen_maven["emf.codegen-maven"]
+    emf_ogc_features["emf.ogc.features"]; emf_osgi_mcp["emf.osgi-mcp"]; emf_services["emf.services"]; emf_jakarta_rest["emf.jakarta.rest"]; emf_streaming["emf.streaming"]; camel["camel"]; emf_editors["emf.editors"]; emf_codegen_maven["emf.codegen-maven"]
   end
   subgraph ts["🌐 TypeScript Stack"]
     emf_ts["emf.ts"]; emf_ts_codegen["emf.ts.codegen"]; emf_ts_codec_jsonschema["emf.ts.codec.jsonschema"]; emf_ts_vue_registry["emf.ts.vue.registry"]; emf_ts_ui["emf.ts.ui"]
@@ -111,15 +112,19 @@ flowchart BT
   emf_osgi --> fennec_bnd_libraries
   emf_m2x --> emf_osgi
   common_models --> emf_osgi
-  fennec_models --> emf_osgi
   camel --> emf_osgi
   emf_codec --> emf_m2x
   emf_codec --> common_models
   emf_persistence_jpa --> emf_codec
+  fennec_models --> emf_persistence_jpa
   emf_util --> emf_persistence_jpa
   emf_search --> emf_persistence_jpa
   emf_odata --> emf_persistence_jpa
   emf_ogc_features --> emf_persistence_jpa
+  emf_jakarta_rest --> emf_util
+  emf_streaming --> emf_odata
+  emf_streaming --> emf_ogc_features
+  emf_streaming --> emf_util
   emf_osgi_mcp --> emf_util
   emf_services --> emf_osgi_mcp
   dcat_atlas --> emf_util
