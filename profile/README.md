@@ -118,6 +118,7 @@ flowchart BT
   emf_persistence_jpa --> emf_codec
   fennec_models --> emf_persistence_jpa
   emf_util --> emf_persistence_jpa
+  emf_util --> fennec_models
   emf_search --> emf_persistence_jpa
   emf_odata --> emf_persistence_jpa
   emf_ogc_features --> emf_persistence_jpa
@@ -131,6 +132,7 @@ flowchart BT
   dcat_atlas --> fennec_models
   event_atlas --> emf_codec
   event_atlas --> fennec_models
+  event_atlas --> dcat_atlas
   model_atlas --> dcat_atlas
   model_atlas --> emf_osgi_mcp
   data_atlas --> model_atlas
