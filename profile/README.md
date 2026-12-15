@@ -68,7 +68,7 @@ Java/OSGi core, and a TypeScript stack that brings EMF and OCL to the browser.
 | [emf.ts.codec.jsonschema](https://github.com/eclipse-fennec/emf.ts.codec.jsonschema) | TypeScript based EMF codec for JSON Schema. |
 | [emf.ts.vue.registry](https://github.com/eclipse-fennec/emf.ts.vue.registry) | Vue-based registry for TypeScript EMF. |
 | [emf.ts.ui](https://github.com/eclipse-fennec/emf.ts.ui) | UI model composer and editor packages for TypeScript EMF. |
-| [emf.odata.ui](https://github.com/eclipse-fennec/emf.odata.ui) | TypeScript OData UI. |
+| [emf.odata.ui](https://github.com/eclipse-fennec/emf.odata.ui) | OData query workbench — browse any OData v4 service, build and run queries, group and chart results, explore the entity model; standalone app and TSM bundles. |
 | [qvt.langium](https://github.com/eclipse-fennec/qvt.langium) | QVT grammar and language server built with Langium. |
 | [ocl.engine](https://github.com/eclipse-fennec/ocl.engine) | Object Constraint Language evaluation engine. |
 | [ocl.langium](https://github.com/eclipse-fennec/ocl.langium) | OCL grammar built with Langium. |
